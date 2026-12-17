@@ -88,6 +88,8 @@ export function AuthenticationPage() {
     <AuthLayout>
       <AuthCard
         showBrand
+        onBack={() => navigate('/')}
+        backLabel="Back"
         title={isLoginIntent ? 'Sign in to Creators.app' : 'Welcome to Creators.app'}
         subtitle={
           isLoginIntent
@@ -103,7 +105,7 @@ export function AuthenticationPage() {
             name="email"
             type="email"
             label="Email"
-            placeholder="name@example.com"
+            placeholder="you@email.com"
             autoComplete="email"
             value={email}
             onChange={handleEmailChange}
@@ -132,7 +134,7 @@ export function AuthenticationPage() {
           </PrimaryButton>
         </form>
 
-        <div className="auth-divider">or</div>
+        <div className="auth-divider auth-divider--line" aria-hidden="true" />
 
         <div className="social-stack">
           <SocialLoginButton

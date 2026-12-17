@@ -1,5 +1,4 @@
 import { ArrowLeft } from 'lucide-react';
-import { BrandLogo } from '../common/Header';
 
 export function AuthCard({
   title,
@@ -17,15 +16,20 @@ export function AuthCard({
       aria-label={title || 'Authentication'}
     >
       {onBack && (
-        <button type="button" className="auth-card__back" onClick={onBack}>
+        <button
+          type="button"
+          className="auth-card__back"
+          onClick={onBack}
+          aria-label={backLabel || 'Back'}
+        >
           <ArrowLeft size={15} />
-          <span>{backLabel}</span>
+          {backLabel && <span>{backLabel}</span>}
         </button>
       )}
 
       {showBrand && (
-        <div className="auth-card__brand">
-          <BrandLogo to="/" />
+        <div className="auth-card__brand" aria-hidden="true">
+          <span className="auth-card__emblem" />
         </div>
       )}
 
