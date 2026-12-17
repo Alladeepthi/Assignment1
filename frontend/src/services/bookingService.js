@@ -1,3 +1,4 @@
+import { resolveApiBase } from '../utils/apiBase';
 import {
   DEFAULT_AVAILABILITY_CONFIG,
   formatOffsetBadge,
@@ -6,7 +7,7 @@ import {
 } from '../utils/availabilityUtils';
 
 const BOOKING_STORAGE_KEY = 'creators_app_bookings_v3';
-const API_BASE = import.meta.env?.VITE_API_BASE_URL || '/api';
+const API_BASE = resolveApiBase();
 
 const todayBadge = formatOffsetBadge(0);
 const upcomingTwoBadge = formatOffsetBadge(2);

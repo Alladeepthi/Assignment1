@@ -1,4 +1,6 @@
-const API_BASE = import.meta.env.VITE_API_BASE_URL || '/api';
+import { resolveApiBase } from '../utils/apiBase';
+
+const API_BASE = resolveApiBase();
 
 async function apiRequest(path, { method = 'GET', body, token } = {}) {
   const headers = {
