@@ -50,7 +50,7 @@ export function WebsitePreviewPage() {
               <PrimaryButton
                 type="button"
                 variant="accent"
-                fullWidth={false}
+                className="btn--auto"
                 loading={completing}
                 onClick={handleFinish}
               >
@@ -58,8 +58,8 @@ export function WebsitePreviewPage() {
               </PrimaryButton>
               <SecondaryButton
                 type="button"
-                variant="ghost"
-                fullWidth={false}
+                variant="secondary"
+                className="btn--auto"
                 disabled={completing}
                 onClick={handleFinish}
               >

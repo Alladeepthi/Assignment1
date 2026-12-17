@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
+import { Smartphone } from 'lucide-react';
 import { AuthLayout } from '../layouts/AuthLayout';
 import { AuthCard } from '../components/authentication/AuthCard';
 import { InputField } from '../components/common/InputField';
@@ -116,7 +117,8 @@ export function AuthenticationPage() {
                 className="btn-link btn-link--accent"
                 onClick={() => navigate('/auth/phone')}
               >
-                Use Mobile Number
+                <Smartphone size={13} aria-hidden="true" />
+                <span>Use Mobile Number</span>
               </button>
             }
           />
