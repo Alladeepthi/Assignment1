@@ -1,0 +1,354 @@
+/* ==========================================================================
+   Landing & Website Builder Breakpoints
+   ========================================================================== */
+
+@media (max-width: 960px) {
+  .builder-stage {
+    grid-template-columns: 1fr;
+  }
+
+  .preview-site-v2__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .landing-media__body {
+    grid-template-columns: 1fr;
+  }
+
+  .landing-learn-section__inner {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   Dashboard, Bookings & Availability Breakpoints
+   ========================================================================== */
+
+@media (max-width: 1240px) {
+  .avail-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .avail-page {
+    padding-bottom: 8px;
+  }
+
+  .floating-booking-widget {
+    position: static;
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 1100px) {
+  .booking-hero {
+    padding: 28px 26px;
+  }
+
+  .booking-hero__grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .booking-preview-stack {
+    max-width: 340px;
+    align-items: flex-start;
+  }
+
+  .setup-steps-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .config-grid-3 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .dashboard-app {
+    flex-direction: column;
+  }
+
+  .dashboard-content-col {
+    margin-left: 0;
+    width: 100%;
+    min-height: calc(100dvh - 56px);
+  }
+
+  .dashboard-mobile-bar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    height: 56px;
+    padding: 0 16px;
+    background-color: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+
+  .dashboard-mobile-bar__menu {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-primary);
+  }
+
+  .dashboard-sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(23, 23, 23, 0.4);
+    z-index: 39;
+  }
+
+  .dashboard-sidebar {
+    width: 268px;
+    transform: translateX(-100%);
+    transition: transform var(--transition-base);
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .dashboard-sidebar--open {
+    transform: translateX(0);
+  }
+
+  .dashboard-sidebar__close {
+    display: inline-flex;
+  }
+
+  .dashboard-workspace {
+    padding: 20px 20px 32px;
+  }
+}
+
+@media (max-width: 768px) {
+  .heading-hero {
+    font-size: 36px;
+  }
+
+  .landing-hero {
+    padding: 48px var(--space-4) 56px;
+  }
+
+  .builder-main {
+    padding: 24px 16px 36px;
+  }
+
+  .builder-stage__actions .btn {
+    width: 100%;
+  }
+
+  .booking-hero {
+    padding: 24px 20px;
+  }
+
+  .booking-hero__title {
+    font-size: 22px;
+  }
+
+  .booking-preview-card,
+  .booking-collab-toast {
+    transform: none;
+  }
+
+  .config-grid-2,
+  .config-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .avail-card {
+    padding: 16px;
+  }
+
+  .day-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .day-row__left {
+    padding-top: 0;
+  }
+
+  .day-row__actions {
+    justify-content: flex-start;
+  }
+
+  .copy-popover {
+    left: 0;
+    right: auto;
+  }
+}
+
+@media (max-width: 520px) {
+  .site-header__inner {
+    padding: 0 var(--space-4);
+  }
+
+  .auth-card {
+    padding: var(--space-6) var(--space-5);
+  }
+
+  .form-row-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .landing-hero__actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .landing-hero__actions .btn {
+    width: 100%;
+  }
+
+  .otp-cell {
+    height: 44px;
+    font-size: 18px;
+  }
+
+  .builder-topbar {
+    padding: 0 var(--space-4);
+  }
+
+  .dashboard-workspace {
+    padding: 16px 14px 28px;
+  }
+
+  .booking-hero__cta {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .pricing-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .pricing-row__input-col {
+    width: 100%;
+  }
+
+  .config-footer-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .config-footer-actions .btn--auto {
+    width: 100%;
+  }
+
+  .avail-header__controls {
+    width: 100%;
+  }
+
+  .tz-selector,
+  .tz-selector__select {
+    width: 100%;
+  }
+
+  .inline-slot-editor {
+    width: 100%;
+  }
+
+  .inline-slot-editor__controls {
+    flex: 1;
+    min-width: 0;
+    justify-content: space-between;
+  }
+
+  .inline-time-select {
+    min-width: 0;
+    font-size: 12px;
+  }
+
+  .avail-toast {
+    max-width: calc(100vw - 28px);
+    white-space: normal;
+    text-align: center;
+  }
+
+  .unavail-modal__actions-right {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .unavail-modal__actions-right .btn--auto {
+    width: 100%;
+  }
+
+  .floating-booking-widget {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .floating-booking-widget__actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .floating-widget-btn {
+    justify-content: center;
+  }
+}
+
+/* Active Bookings Dashboard Responsive Breakpoints */
+@media (max-width: 1180px) {
+  .booking-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bookings-active-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .booking-request-card__top,
+  .upcoming-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .booking-request-card__price-col {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .upcoming-row__right {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .call-alert-toast {
+    top: auto;
+    bottom: 14px;
+    left: 14px;
+    right: 14px;
+    width: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .booking-stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-request-card__footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .booking-request-card__actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
