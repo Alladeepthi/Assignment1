@@ -129,12 +129,22 @@
 }
 
 @media (max-width: 768px) {
-  .heading-hero {
-    font-size: 36px;
+  .site-header__center-nav,
+  .auth-backdrop__nav {
+    display: none;
   }
 
-  .landing-hero {
-    padding: 48px var(--space-4) 56px;
+  .landing-lofi-title {
+    font-size: 30px;
+  }
+
+  .landing-hero--lofi {
+    min-height: auto;
+    padding: 44px var(--space-4) 48px;
+  }
+
+  .landing-lofi-media {
+    height: 220px;
   }
 
   .builder-main {
@@ -201,12 +211,13 @@
     grid-template-columns: 1fr;
   }
 
-  .landing-hero__actions {
+  .landing-lofi-actions {
     flex-direction: column;
     width: 100%;
   }
 
-  .landing-hero__actions .btn {
+  .landing-lofi-actions a,
+  .landing-lofi-actions .btn {
     width: 100%;
   }
 
