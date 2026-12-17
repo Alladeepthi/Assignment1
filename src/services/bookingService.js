@@ -1,4 +1,3 @@
-import { resolveApiBase } from '../utils/apiBase';
 import {
   DEFAULT_AVAILABILITY_CONFIG,
   formatOffsetBadge,
@@ -7,7 +6,6 @@ import {
 } from '../utils/availabilityUtils';
 
 const BOOKING_STORAGE_KEY = 'creators_app_bookings_v3';
-const API_BASE = resolveApiBase();
 
 const todayBadge = formatOffsetBadge(0);
 const upcomingTwoBadge = formatOffsetBadge(2);
@@ -228,78 +226,36 @@ export function saveBookingState(state) {
   }
 }
 
-async function bookingRequest(path, { method = 'GET', body, token } = {}) {
-  if (!token) return null;
-  const response = await fetch(`${API_BASE}${path}`, {
-    method,
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${token}`,
-    },
-    body: body !== undefined ? JSON.stringify(body) : undefined,
-  });
-  if (!response.ok) return null;
-  return response.json().catch(() => null);
+async function bookingRequest() {
+  return null;
 }
 
 export const bookingService = {
-  fetchRemoteState(token) {
-    return bookingRequest('/bookings/state', { method: 'GET', token });
+  fetchRemoteState() {
+    return bookingRequest();
   },
-  saveSettingsRemote(settings, token) {
-    return bookingRequest('/bookings/settings', {
-      method: 'PUT',
-      body: settings,
-      token,
-    });
+  saveSettingsRemote() {
+    return bookingRequest();
   },
-  saveAiSetupRemote(aiData, token) {
-    return bookingRequest('/bookings/ai-setup', {
-      method: 'PUT',
-      body: aiData,
-      token,
-    });
+  saveAiSetupRemote() {
+    return bookingRequest();
   },
-  saveAvailabilityRemote(availabilityConfig, token) {
-    return bookingRequest('/bookings/availability', {
-      method: 'PUT',
-      body: availabilityConfig,
-      token,
-    });
+  saveAvailabilityRemote() {
+    return bookingRequest();
   },
-  createRequestRemote(requestData, token) {
-    return bookingRequest('/bookings/requests', {
-      method: 'POST',
-      body: requestData,
-      token,
-    });
+  createRequestRemote() {
+    return bookingRequest();
   },
-  respondRequestRemote(requestId, action, token, metadata = {}) {
-    return bookingRequest(`/bookings/requests/${requestId}`, {
-      method: 'PATCH',
-      body: { action, ...metadata },
-      token,
-    });
+  respondRequestRemote() {
+    return bookingRequest();
   },
-  restoreRequestRemote(request, token) {
-    return bookingRequest('/bookings/requests/restore', {
-      method: 'POST',
-      body: { request },
-      token,
-    });
+  restoreRequestRemote() {
+    return bookingRequest();
   },
-  cancelUpcomingRemote({ callId, all = false }, token) {
-    return bookingRequest('/bookings/upcoming/cancel', {
-      method: 'POST',
-      body: { callId, all },
-      token,
-    });
+  cancelUpcomingRemote() {
+    return bookingRequest();
   },
-  restoreUpcomingRemote(calls, token) {
-    return bookingRequest('/bookings/upcoming/restore', {
-      method: 'POST',
-      body: { calls },
-      token,
-    });
+  restoreUpcomingRemote() {
+    return bookingRequest();
   },
 };

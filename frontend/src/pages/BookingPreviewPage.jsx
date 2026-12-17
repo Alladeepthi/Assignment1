@@ -214,8 +214,8 @@ export function BookingPreviewPage({ standalone = false }) {
                   {activeDaySummary || 'No active days'}
                   {sampleSlot
                     ? ` · e.g. ${formatTime12h(
-                        sampleSlot.startTime
-                      )}–${formatTime12h(sampleSlot.endTime)}`
+                      sampleSlot.startTime
+                    )}–${formatTime12h(sampleSlot.endTime)}`
                     : ''}
                 </span>
               </span>

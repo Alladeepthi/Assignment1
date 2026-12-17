@@ -32,7 +32,7 @@ export function loadAppState() {
     const raw = localStorage.getItem(STATE_STORAGE_KEY);
     if (!raw) return INITIAL_APP_STATE;
     const parsed = JSON.parse(raw);
-    const hasValidToken = Boolean(parsed.token && !String(parsed.token).startsWith('mock_'));
+    const hasValidToken = Boolean(parsed.token);
     return {
       ...INITIAL_APP_STATE,
       ...parsed,

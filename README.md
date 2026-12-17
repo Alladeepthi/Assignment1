@@ -1,46 +1,38 @@
-# Creators.app — Full-Stack Monorepo (`frontend/` & `backend/`)
+# Creators.app — Authentication, Onboarding & Booking Flow
 
-Clean two-folder separation for the **Creators.app** authentication, onboarding, and website preview platform.
+A responsive **React + Vite** implementation of the Creators.app authentication, creator onboarding, website preview, and 1:1 bookings & availability flows.
 
-## Folder Structure
+## Tech Stack
 
-```text
-assignment1/
-├── frontend/          # React + Vite (JSX) client application
-└── backend/           # Python FastAPI REST API & JWT authentication
-```
+- **React 18** (JSX)
+- **Vite**
+- **React Router DOM**
+- **React Hook Form**
+- **React Easy Crop**
+- **Lucide React**
+- **Plain CSS** design system (`variables.css`, `typography.css`, `global.css`, `components.css`, `responsive.css`)
+- **LocalStorage** state persistence (`creators_app_users_v1`, `creators_app_session_v1`, `creators_app_bookings_v3`)
 
-## Quick Start
-
-Run the backend and frontend in two separate terminals:
-
-### 1. Backend (`backend/` — FastAPI)
-
-```powershell
-cd backend
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-uvicorn app.main:app --reload --port 5000
-```
-
-Runs on `http://localhost:5000` (Swagger docs at `http://localhost:5000/docs`).
-
-### 2. Frontend (`frontend/`)
+## Local Setup
 
 ```bash
-cd frontend
 npm install
 npm run dev
 ```
 
-Runs on `http://localhost:5173` and proxies `/api/*` requests to `http://localhost:5000`.
+Runs locally at `http://localhost:5173`.
 
-## Mock Integrations Requiring Production Credentials
+## Production Build & Vercel Deployment
 
-See `backend/.env.example` for environment keys:
-- **OAuth**: Google (`GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`) and Apple (`APPLE_CLIENT_ID`, `APPLE_TEAM_ID`, `APPLE_KEY_ID`)
-- **SMS OTP**: Twilio (`TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_PHONE_NUMBER`) — mock verification code is `123456`
-- **Password Reset Email**: Transactional email provider (`EMAIL_API_KEY`, `EMAIL_FROM`)
-- **Database & Media Storage**: Replace `backend/src/store/db.js` JSON storage with PostgreSQL/MongoDB and S3/R2 for avatar uploads
-- **Bookings Calendar, Payments & AI Calls**: Booking availability, INR pricing, and AI brand call preferences are persisted via `backend/src/routes/bookingRoutes.js` and `localStorage`; real calendar sync, Razorpay/Stripe payments, and live AI voice calling require production provider credentials.
+```bash
+npm run build
+```
+
+Configured for zero-config deployment on **Vercel** (`vercel.json` handles SPA rewrites so direct route refreshes work cleanly).
+
+## Notes on Demo State
+
+- **Phone OTP Verification**: Enter mock verification code `123456`.
+- **Google / Apple Sign-In**: Simulates OAuth sign-in (`creator.demo@gmail.com` / `creator.demo@icloud.com`) and routes to onboarding or `/dashboard`.
+- **Image Upload Failure Fallback**: Selecting a file containing `fail` in its filename triggers the `Upload Failed` modal for QA testing.
+- **Persistence**: User accounts, profile edits, website theme/font choices, weekly availability, unavailable days, booking requests, and upcoming calls persist in browser `localStorage`.
