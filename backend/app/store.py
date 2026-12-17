@@ -1,8 +1,11 @@
 import json
+import os
 from pathlib import Path
 from typing import Any
 
-DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+DATA_DIR = Path(
+    os.getenv("DATA_DIR") or (Path(__file__).resolve().parent.parent / "data")
+)
 DB_FILE = DATA_DIR / "db.json"
 
 DEFAULT_DB: dict[str, Any] = {
